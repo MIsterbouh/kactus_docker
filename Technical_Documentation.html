@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+body { font-family: Segoe UI, sans-serif; line-height: 1.5; color: #333; }
+h1, h2, h3 { color: #2E74B5; }
+code { background-color: #EEE; padding: 2px 4px; border-radius: 4px; font-family: Consolas, monospace; }
+pre { background-color: #F5F5F5; padding: 10px; border: 1px solid #CCC; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+th, td { border: 1px solid #DDD; padding: 8px; text-align: left; }
+th { background-color: #F2F2F2; }
+</style>
+<title>Documentation Technique</title>
+</head>
+<body>
+
+<h1>Documentation Technique - Projet Kactus Docker (Architecture Stacks)</h1>
+
+<h2>1. Vue d'ensemble de l'Architecture</h2>
+<p>Ce projet met en œuvre une architecture conteneurisée basée sur <strong>Docker</strong> et orchestrée par <strong>Portainer</strong>.</p>
+<p>Chaque service est déployé comme une <strong>Stack Portainer</strong> indépendante.</p>
+
+<h3>Réseaux</h3>
+<ul>
+  <li><strong><code>frontend</code></strong> : Réseau public.</li>
+  <li><strong><code>backend</code></strong> : Réseau privé (bases de données).</li>
+  <li><strong><code>monitoring</code></strong> : Réseau de supervision.</li>
+</ul>
+
+<h2>2. Services et Stacks</h2>
+
+<h3>2.1 Stack WordPress</h3>
+<ul>
+  <li>Services: <code>wordpress</code>, <code>db</code> (MariaDB)</li>
+  <li>Réseaux: Connecté à <code>frontend</code> et <code>backend</code></li>
+  <li>Fichier: <code>stacks/wordpress/docker-compose.yml</code></li>
+</ul>
+
+<h3>2.2 Stack phpIPAM</h3>
+<ul>
+  <li>Services: <code>phpipam-web</code></li>
+  <li>Dépendances: Base de données MySQL partagée</li>
+  <li>Fichier: <code>stacks/phpipam/docker-compose.yml</code></li>
+</ul>
+
+<h3>2.3 Stack Monitoring</h3>
+<ul>
+  <li>Services: Prometheus, Grafana, Loki, Promtail, cAdvisor, Node Exporter</li>
+  <li>Réseaux: <code>monitoring</code></li>
+  <li>Fichier: <code>stacks/monitoring/docker-compose.yml</code></li>
+</ul>
+
+<h3>2.4 Stack App Interne</h3>
+<ul>
+  <li>Services: Internal App (Node.js)</li>
+  <li>Réseaux: <code>frontend</code></li>
+  <li>Fichier: <code>stacks/internal_app/docker-compose.yml</code></li>
+</ul>
+
+<h2>3. Configuration</h2>
+<p>Les variables d'environnement sont gérées via le fichier <code>.env</code>. Vous pouvez les importer dans chaque stack sur Portainer.</p>
+
+<h2>4. Sécurité</h2>
+<ul>
+  <li>Script de scan Trivy inclus : <code>security/trivy.sh</code></li>
+  <li>Isolation réseau stricte pour les bases de données.</li>
+</ul>
+
+<h2>5. Maintenance</h2>
+<ul>
+  <li>Scripts de sauvegarde : <code>maintenance/backup_all.sh</code></li>
+  <li>Scripts de restauration : <code>maintenance/restore_all.sh</code></li>
+</ul>
+
+</body>
+</html>

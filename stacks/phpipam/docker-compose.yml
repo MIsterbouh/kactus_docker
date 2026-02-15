@@ -1,0 +1,29 @@
+version: '3.8'
+
+networks:
+  frontend:
+    external: true
+  backend:
+    external: true
+
+volumes:
+  phpipam_data:
+
+
+services:
+  phpipam-web:
+    image: phpipam/phpipam-www:latest
+    container_name: kactus-phpipam
+    restart: unless-stopped
+    environment:
+      IPAM_DATABASE_HOST: kactus-db
+      IPAM_DATABASE_USER: root
+      IPAM_DATABASE_PASS: ${DB_ROOT_PASSWORD}
+      IPAM_DATABASE_NAME: phpipam
+    ports:
+      - "8081:80"
+    volumes:
+      - phpipam_data:/var/www/html
+    networks:
+      - frontend
+      - backend
